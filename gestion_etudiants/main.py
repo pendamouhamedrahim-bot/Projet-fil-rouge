@@ -21,6 +21,15 @@ elif filiere not in filieres:
     print("Erreur : cette filière n'existe pas.")
 else:
     matricules_existants.append(matricule)
+        etudiant = {
+        "matricule": matricule,
+        "nom": nom,
+        "prenom": prenom,
+        "age": age,
+        "filiere": filiere
+    }
+    etudiants.append(etudiant)
+    print("Nombre total d'étudiants :", len(etudiants))        
     print("Étudiant enregistré avec succès !")
 
     print("========================================")
@@ -49,12 +58,66 @@ while choix != "7":
         print("========================================")
         choix = input("Votre choix : ")
 
-        if choix == "1":
-                print("Ajouter un étudiant : bientôt disponible")
-        elif choix == "2":
-                print("Afficher les étudiants : bientôt disponible")
-         elif choix == "3":
-                print("Rechercher un étudiant : bientôt disponible")
+            if choix == "1":
+                nombre = int(input("Combien d'étudiants à ajouter ? "))
+            for i in range(nombre):
+                print("--- Étudiant", i + 1, "---")
+            matricule = input("Matricule : ")
+            nom = input("Nom : ")
+            prenom = input("Prénom : ")
+            age = int(input("Âge : "))
+            filiere = input("Filière : ")
+            if age < 16:
+                print("Erreur : l'âge doit être >= 16 ans.")
+            elif matricule in matricules_existants:
+                print("Erreur : ce matricule existe déjà.")
+            elif filiere not in filieres:
+                print("Erreur : cette filière n'existe pas.")
+            else:
+                matricules_existants.append(matricule)
+                etudiants.append({
+                    "matricule": matricule,
+                    "nom": nom,
+                    "prenom": prenom,
+                    "age": age,
+                    "filiere": filiere
+                })
+                print("Étudiant enregistré !")
+             elif choix == "2":
+        critere = input("Trier par (nom/age) ou Entrée pour ne pas trier : ")
+            if critere == "nom" or critere == "age":
+            for i in range(len(etudiants)):
+                for j in range(len(etudiants) - 1 - i):
+             if etudiants[j][critere] > etudiants[j + 1][critere]:
+                        temp = etudiants[j]
+                        etudiants[j] = etudiants[j + 1]
+                        etudiants[j + 1] = temp
+            if len(etudiants) == 0:
+                    print("Aucun étudiant enregistré.")
+            else:
+                for e in etudiants:
+                    print(e["matricule"], "-", e["nom"], e["prenom"], "-", e["age"], "ans -", e["filiere"])
+                    print("Nombre total d'étudiants :", len(etudiants))
+            elif choix == "3":
+                    print("1. Par matricule")
+        print("2. Par indice")
+        mode = input("Votre choix : ")
+            if mode == "1":
+            recherche = input("Matricule : ")
+            trouve = False
+            for e in etudiants:
+            if e["matricule"] == recherche:
+                    print(e)
+                    print("Appartient à la liste :", e in etudiants)
+                    trouve = True
+            if not trouve:
+                print("Aucun étudiant avec ce matricule.")
+            elif mode == "2":
+            indice = int(input("Indice : "))
+            if 0 <= indice < len(etudiants):
+                print(etudiants[indice])
+            else:
+                print("Indice invalide.")
           elif choix == "4":
                 print("Enregistrer les notes : bientôt disponible")
           elif choix == "5":
