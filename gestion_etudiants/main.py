@@ -30,4 +30,13 @@ while choix != "7":
           elif choix == "7":
                 print("Au revoir !")
           else:
-                print("Choix invalide, tape un chiffre de 1 à 7.")
+                print("Choix invalide, tape un chiffre de 1 à 7.") 
+
+etudiant = {
+    "matricule": matricule,
+    "nom": nom,
+    "prenom": prenom,
+    "age": age,
+    "filiere": filiere
+}
+print(etudiant)
